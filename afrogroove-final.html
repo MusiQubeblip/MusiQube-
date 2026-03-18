@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfroGroove – Stream Afrobeat, Amapiano & Gospel Music Free</title>
+<meta name="description" content="AfroGroove is your ultimate destination for Afrobeat, Amapiano, and Gospel music. Discover, stream, upload, and share the hottest African music online for free.">
+<meta name="keywords" content="Afrobeat music, Amapiano songs, Gospel music, African music streaming, Burna Boy, Wizkid, DJ Maphorisa, CKay, Davido, free music Nigeria, South Africa music, Audiomack, SoundCloud">
+<meta name="author" content="AfroGroove">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#060608">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://afrogroove.netlify.app/">
+<meta property="og:title" content="AfroGroove – Afrobeat, Amapiano & Gospel Music">
+<meta property="og:description" content="Stream and share the best Afrobeat, Amapiano, and Gospel music. Free. Unlimited. African.">
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:title" content="AfroGroove – Stream African Music">
+<link rel="canonical" href="https://afrogroove.netlify.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"AfroGroove","description":"African music streaming platform for Afrobeat, Amapiano and Gospel","url":"https://afrogroove.netlify.app","potentialAction":{"@type":"SearchAction","target":"https://afrogroove.netlify.app/?q={search_term_string}","query-input":"required name=search_term_string"}}
+</script>
+
+<!-- ════════════════════════════════════════════════════
+     GOOGLE ADSENSE — Replace ca-pub-XXXXXXXXXXXXXXXX
+     with your real AdSense Publisher ID from:
+     adsense.google.com → Account → Publisher ID
+     ════════════════════════════════════════════════════ -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#060608;--bg2:#0f0f14;--card:#1a1a24;--card2:#20202e;
+  --border:#2a2a3a;--gold:#f5c842;--gold2:#e8a020;--green:#1db954;
+  --purple:#8b2fc9;--red:#e84040;--blue:#3d9cf5;--violet:#c97af5;
+  --text:#f0ede8;--muted:#888899;--dim:#555566;
+  --afro:#f5c842;--amapiano:#3d9cf5;--gospel:#c97af5;
+  --radius:12px;--player-h:88px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* LAYOUT */
+.layout{display:flex;height:100vh;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:230px;min-width:230px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;padding-bottom:calc(var(--player-h)+10px);z-index:10;}
+.logo{padding:20px 18px 16px;border-bottom:1px solid var(--border);}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.logo-tag{font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:2px;}
+.nav-section{padding:14px 10px 6px;}
+.nav-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);padding:0 8px;margin-bottom:5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s;border:none;background:none;width:100%;text-align:left;font-family:'Syne',sans-serif;}
+.nav-item:hover,.nav-item.active{background:var(--card);color:var(--text);}
+.nav-item.active{color:var(--gold);}
+.nav-icon{width:18px;text-align:center;font-size:15px;flex-shrink:0;}
+.genre-pill{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);transition:all .2s;margin:1px 0;border:none;background:none;width:100%;text-align:left;font-family:'Syne',sans-serif;}
+.genre-pill:hover,.genre-pill.active{background:var(--card);color:var(--text);}
+.genre-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dot-afro{background:var(--afro);}.dot-amapiano{background:var(--amapiano);}.dot-gospel{background:var(--gospel);}
+.sidebar-support{margin:12px;padding:14px;background:linear-gradient(135deg,rgba(245,200,66,.08),rgba(139,47,201,.08));border:1px solid rgba(245,200,66,.2);border-radius:10px;}
+.sidebar-support-title{font-size:11px;font-weight:800;margin-bottom:4px;color:var(--gold);}
+.sidebar-support-text{font-size:10px;color:var(--muted);line-height:1.5;margin-bottom:10px;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding-bottom:calc(var(--player-h)+20px);}
+
+/* TOPNAV */
+.topnav{position:sticky;top:0;background:rgba(6,6,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px 22px;display:flex;align-items:center;gap:12px;z-index:5;}
+.search-wrap{flex:1;max-width:420px;position:relative;}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;}
+.search-input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:9px 14px 9px 36px;color:var(--text);font-family:'Syne',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.search-input:focus{border-color:var(--gold);}
+.search-input::placeholder{color:var(--dim);}
+.topnav-right{display:flex;align-items:center;gap:8px;margin-left:auto;}
+.btn{padding:8px 16px;border-radius:26px;font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .2s;letter-spacing:.5px;}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.btn-gold{background:var(--gold);color:#000;}
+.btn-gold:hover{background:var(--gold2);transform:scale(1.02);}
+.btn-pay{background:linear-gradient(135deg,#f5a623,#e8001c);color:#fff;}
+.btn-pay:hover{filter:brightness(1.1);}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;cursor:pointer;color:#fff;flex-shrink:0;}
+
+/* CONTENT */
+.content{padding:22px;}
+.page{display:none;}
+.page.active{display:block;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;}
+.see-all{font-size:11px;color:var(--gold);cursor:pointer;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:none;border:none;font-family:'Syne',sans-serif;}
+
+/* HERO */
+.hero{margin-bottom:24px;border-radius:16px;background:linear-gradient(135deg,#1a0d2e 0%,#0d1a0a 40%,#1a1200 100%);border:1px solid var(--border);padding:32px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(245,200,66,.15) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(139,47,201,.2) 0%,transparent 50%);}
+.hero-content{position:relative;z-index:1;}
+.hero-tag{display:inline-block;background:var(--gold);color:#000;font-size:9px;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:4px 10px;border-radius:14px;margin-bottom:10px;}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:.95;margin-bottom:10px;background:linear-gradient(135deg,#fff 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:var(--muted);font-size:13px;max-width:360px;line-height:1.6;margin-bottom:18px;}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;}
+.stat-val{font-family:'Bebas Neue',sans-serif;font-size:26px;line-height:1;margin-bottom:3px;}
+.stat-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+/* GENRE TABS */
+.genre-tabs{display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap;}
+.gtab{padding:7px 16px;border-radius:26px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.gtab:hover{border-color:var(--muted);color:var(--text);}
+.gtab.active-afro{border-color:var(--afro);color:var(--afro);background:rgba(245,200,66,.08);}
+.gtab.active-amapiano{border-color:var(--amapiano);color:var(--amapiano);background:rgba(61,156,245,.08);}
+.gtab.active-gospel{border-color:var(--gospel);color:var(--gospel);background:rgba(201,122,245,.08);}
+.gtab.active-all{border-color:var(--text);color:var(--text);background:rgba(255,255,255,.05);}
+
+/* TRACK LIST */
+.track-list{display:flex;flex-direction:column;gap:2px;margin-bottom:28px;}
+.track-row{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer;transition:background .15s;}
+.track-row:hover{background:var(--card);}
+.track-row.playing{background:rgba(245,200,66,.05);}
+.track-num{width:18px;text-align:center;font-size:11px;color:var(--dim);font-family:'Space Mono',monospace;flex-shrink:0;}
+.track-thumb{width:40px;height:40px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.track-meta{flex:1;min-width:0;}
+.track-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.track-artist{font-size:11px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.track-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.track-dur{font-size:10px;color:var(--dim);font-family:'Space Mono',monospace;}
+.track-plays{font-size:10px;color:var(--dim);font-family:'Space Mono',monospace;min-width:44px;text-align:right;}
+.heart-btn{background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px;transition:color .2s;display:flex;align-items:center;gap:3px;font-family:'Space Mono',monospace;padding:0;}
+.heart-btn:hover,.heart-btn.liked{color:var(--red);}
+.badge{font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:6px;color:#000;flex-shrink:0;}
+.badge-afrobeat{background:var(--afro);}.badge-amapiano{background:var(--amapiano);}.badge-gospel{background:var(--gospel);}
+
+/* PLAYING ANIM */
+@keyframes bar-dance{from{height:30%}to{height:100%}}
+.playing-bar{display:flex;align-items:flex-end;gap:2px;height:13px;}
+.bar{width:3px;background:var(--gold);border-radius:2px;animation:bar-dance .8s ease-in-out infinite alternate;}
+.bar:nth-child(2){animation-delay:.2s;height:60%;}.bar:nth-child(3){animation-delay:.4s;}
+
+/* EMBED SECTION */
+.embed-container{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s;margin-bottom:12px;}
+.embed-container:hover{border-color:rgba(245,200,66,.3);}
+.embed-header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);}
+.embed-platform-badge{font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:8px;color:#fff;flex-shrink:0;}
+.badge-audiomack{background:#f97316;}.badge-soundcloud{background:#ff5500;}
+.embed-track-info{flex:1;min-width:0;}
+.embed-track-name{font-size:13px;font-weight:700;}
+.embed-track-artist{font-size:11px;color:var(--muted);margin-top:1px;}
+.embed-actions{display:flex;gap:8px;flex-shrink:0;}
+.embed-iframe-wrap iframe{width:100%;border:none;display:block;}
+
+/* HOW-TO BOX */
+.how-to-box{background:linear-gradient(135deg,rgba(245,200,66,.05),rgba(61,156,245,.05));border:1px dashed rgba(245,200,66,.25);border-radius:var(--radius);padding:18px;margin-bottom:22px;}
+.how-to-title{font-size:12px;font-weight:800;color:var(--gold);margin-bottom:10px;}
+.how-to-steps{display:flex;flex-direction:column;gap:7px;}
+.how-step{display:flex;align-items:flex-start;gap:10px;font-size:12px;color:var(--muted);line-height:1.5;}
+.step-num{width:20px;height:20px;border-radius:50%;background:var(--gold);color:#000;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+
+/* ══════════════════════════════════════════
+   GOOGLE ADSENSE SLOTS
+   Replace data-ad-client and data-ad-slot
+   with values from your AdSense dashboard
+   ══════════════════════════════════════════ */
+.ad-slot{background:var(--card2);border:1px dashed var(--border);border-radius:var(--radius);padding:14px;text-align:center;margin-bottom:22px;position:relative;overflow:hidden;}
+.ad-slot::before{content:'ADVERTISEMENT';font-size:8px;letter-spacing:2px;color:var(--dim);position:absolute;top:5px;left:50%;transform:translateX(-50%);white-space:nowrap;}
+.ad-slot-inner{min-height:90px;display:flex;align-items:center;justify-content:center;padding-top:14px;flex-direction:column;gap:6px;}
+.ad-placeholder-text{font-size:11px;color:var(--dim);line-height:1.8;}
+.ad-placeholder-text strong{color:var(--gold);display:block;font-size:12px;margin-bottom:3px;}
+.ad-leaderboard .ad-slot-inner{min-height:90px;}
+.ad-rectangle .ad-slot-inner{min-height:250px;}
+
+/* PAYMENT */
+.pay-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-bottom:28px;}
+.pay-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all .2s;}
+.pay-card:hover{border-color:rgba(245,200,66,.3);transform:translateY(-2px);}
+.pay-card-icon{font-size:28px;margin-bottom:10px;}
+.pay-card-title{font-size:14px;font-weight:800;margin-bottom:5px;}
+.pay-card-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.pay-card-amount{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);margin-bottom:12px;}
+.pay-card-amount span{font-family:'Syne',sans-serif;font-size:11px;color:var(--muted);}
+.pay-methods{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px;}
+.pay-method-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--card2);color:var(--muted);}
+.flw-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border-radius:8px;background:linear-gradient(135deg,#f5a623,#e8001c);color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+.flw-btn:hover{filter:brightness(1.1);transform:scale(1.01);}
+
+/* ARTISTS */
+.artists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:12px;margin-bottom:28px;}
+.artist-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;}
+.artist-card:hover{border-color:rgba(245,200,66,.3);transform:translateY(-2px);}
+.artist-avatar{width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid var(--border);}
+.artist-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.artist-genre{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.artist-followers{font-size:10px;color:var(--dim);margin-top:5px;font-family:'Space Mono',monospace;}
+
+/* PLAYLISTS */
+.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;margin-bottom:28px;}
+.playlist-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .25s;}
+.playlist-card:hover{transform:translateY(-3px);border-color:rgba(245,200,66,.3);}
+.playlist-cover{height:100px;display:flex;align-items:center;justify-content:center;font-size:42px;}
+.playlist-info{padding:10px;}
+.playlist-name{font-size:12px;font-weight:700;margin-bottom:2px;}
+.playlist-count{font-size:10px;color:var(--muted);}
+
+/* ══════════════════════════
+   WHATSAPP FLOAT BUTTON
+   Replace YOUR_WHATSAPP_NUMBER
+   with your number e.g. 2348012345678
+   ══════════════════════════ */
+.wa-float{position:fixed;bottom:calc(var(--player-h)+16px);right:18px;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#25d366,#128c7e);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;z-index:30;box-shadow:0 4px 20px rgba(37,211,102,.4);border:none;transition:all .2s;animation:wa-pulse 3s infinite;}
+.wa-float:hover{transform:scale(1.12);box-shadow:0 6px 28px rgba(37,211,102,.6);}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,.4);}50%{box-shadow:0 4px 32px rgba(37,211,102,.7);}}
+.wa-label{position:fixed;bottom:calc(var(--player-h)+22px);right:78px;background:var(--card);border:1px solid #25d366;border-radius:20px;padding:6px 12px;font-size:11px;font-weight:700;color:#25d366;z-index:30;white-space:nowrap;opacity:0;transform:translateX(8px);transition:all .25s;pointer-events:none;}
+.wa-float:hover~.wa-label{opacity:1;transform:translateX(0);}
+
+/* WHATSAPP MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:28px;width:100%;max-width:460px;position:relative;animation:modal-in .3s ease;max-height:90vh;overflow-y:auto;}
+.wa-modal{background:var(--bg2);border:1px solid #25d366;border-radius:18px;padding:0;width:100%;max-width:380px;position:relative;animation:modal-in .3s ease;overflow:hidden;}
+@keyframes modal-in{from{opacity:0;transform:scale(.93) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:12px;right:12px;background:var(--card);border:none;color:var(--text);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s;z-index:2;}
+.modal-close:hover{background:var(--card2);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:16px;}
+.form-group{margin-bottom:13px;}
+.form-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:5px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'Syne',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-textarea{resize:vertical;min-height:70px;}
+.form-select option{background:var(--card);}
+.share-links{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;}
+.share-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:11px 6px;border-radius:8px;background:var(--card);border:1px solid var(--border);cursor:pointer;font-size:10px;color:var(--muted);font-family:'Syne',sans-serif;font-weight:600;transition:all .2s;}
+.share-btn:hover{border-color:var(--gold);color:var(--text);}
+.share-btn-icon{font-size:20px;}
+
+/* WA MODAL INTERNALS */
+.wa-modal-header{background:linear-gradient(135deg,#25d366,#128c7e);padding:18px;display:flex;align-items:center;gap:12px;}
+.wa-modal-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;z-index:2;}
+.wa-modal-avatar{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.wa-modal-name{font-size:14px;font-weight:800;color:#fff;}
+.wa-online{font-size:10px;color:rgba(255,255,255,.85);margin-top:2px;display:flex;align-items:center;gap:4px;}
+.wa-dot{width:6px;height:6px;border-radius:50%;background:#fff;animation:wa-pulse 2s infinite;}
+.wa-modal-body{padding:18px;}
+.wa-bubble{background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.2);border-radius:0 12px 12px 12px;padding:12px 13px;font-size:12px;line-height:1.7;color:var(--text);margin-bottom:14px;}
+.wa-time{font-size:9px;color:var(--dim);text-align:right;margin-top:3px;}
+.wa-input-wrap{display:flex;gap:8px;}
+.wa-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:9px 13px;color:var(--text);font-family:'Syne',sans-serif;font-size:12px;outline:none;}
+.wa-input:focus{border-color:#25d366;}
+.wa-send{width:40px;height:40px;border-radius:50%;background:#25d366;border:none;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;}
+.wa-send:hover{background:#128c7e;transform:scale(1.05);}
+.wa-open-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:10px;border-radius:8px;background:#25d366;color:#fff;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;border:none;cursor:pointer;transition:all .2s;margin-top:10px;}
+.wa-open-btn:hover{background:#128c7e;}
+
+/* PLAYER */
+.player{position:fixed;bottom:0;left:0;right:0;height:var(--player-h);background:rgba(8,8,12,.97);backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;align-items:center;padding:0 18px;gap:14px;z-index:20;}
+.player-track{display:flex;align-items:center;gap:10px;width:210px;flex-shrink:0;}
+.player-thumb{width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.player-meta{min-width:0;}
+.player-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.player-artist{font-size:10px;color:var(--muted);margin-top:1px;}
+.player-heart{background:none;border:none;color:var(--dim);cursor:pointer;font-size:14px;margin-left:5px;flex-shrink:0;}
+.player-heart:hover,.player-heart.liked{color:var(--red);}
+.player-controls{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.ctrl-btns{display:flex;align-items:center;gap:16px;}
+.ctrl-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;transition:color .2s;display:flex;align-items:center;}
+.ctrl-btn:hover{color:var(--text);}
+.ctrl-play{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#000;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.ctrl-play:hover{transform:scale(1.08);background:var(--gold2);}
+.progress-wrap{width:100%;display:flex;align-items:center;gap:8px;max-width:480px;}
+.time{font-size:9px;color:var(--dim);font-family:'Space Mono',monospace;width:30px;}
+.time.right{text-align:right;}
+.progress-bar{flex:1;height:4px;border-radius:2px;background:var(--card2);cursor:pointer;position:relative;}
+.progress-fill{height:100%;border-radius:2px;background:var(--gold);transition:width .1s;position:relative;}
+.progress-fill::after{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .2s;}
+.progress-bar:hover .progress-fill::after{opacity:1;}
+.player-right{display:flex;align-items:center;gap:10px;width:175px;justify-content:flex-end;flex-shrink:0;}
+.vol-wrap{display:flex;align-items:center;gap:6px;}
+.vol-slider{width:65px;height:4px;border-radius:2px;background:var(--card2);cursor:pointer;}
+.vol-fill{height:100%;border-radius:2px;background:var(--muted);width:75%;}
+
+/* TOAST */
+.notif-toast{position:fixed;bottom:100px;right:18px;background:var(--card);border:1px solid var(--green);border-radius:10px;padding:10px 13px;font-size:12px;font-weight:600;color:var(--green);z-index:200;transform:translateX(130%);transition:transform .3s ease;display:flex;align-items:center;gap:7px;max-width:270px;}
+.notif-toast.show{transform:translateX(0);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{width:54px;min-width:54px;}
+  .nav-label,.nav-item span,.genre-pill span,.logo-tag,.sidebar-support{display:none;}
+  .logo-text{font-size:15px;}
+  .nav-item{justify-content:center;padding:10px;}
+  .genre-pill{justify-content:center;}
+  .player-track{width:130px;}
+  .player-right{width:100px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .player-right{display:none;}
+  .hero-title{font-size:36px;}
+  .topnav{padding:10px 12px;}
+  .content{padding:12px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .wa-label{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════ TOAST ════════════ -->
+<div class="notif-toast" id="toast">✓ <span id="toast-msg">Done</span></div>
+
+<!-- ════════════ WHATSAPP FLOAT ════════════ -->
+<button class="wa-float" onclick="openModal('waModal')" title="Chat on WhatsApp">💬</button>
+<div class="wa-label">Chat with us on WhatsApp</div>
+
+<!-- ════════════ WHATSAPP MODAL ════════════ -->
+<div class="modal-overlay" id="waModal">
+  <div class="wa-modal">
+    <button class="wa-modal-close" onclick="closeModal('waModal')">✕</button>
+    <div class="wa-modal-header">
+      <div class="wa-modal-avatar">🎵</div>
+      <div>
+        <div class="wa-modal-name">AfroGroove Support</div>
+        <div class="wa-online"><span class="wa-dot"></span> Online now · Usually replies instantly</div>
+      </div>
+    </div>
+    <div class="wa-modal-body">
+      <div class="wa-bubble">
+        👋 Hello! Welcome to <strong>AfroGroove</strong>!<br><br>
+        We can help you with:<br>
+        🎵 Adding your music to the site<br>
+        💳 Artist promotion packages<br>
+        🤝 Partnerships &amp; collaborations<br>
+        ❓ Any question at all<br><br>
+        Type your message and tap Send!
+        <div class="wa-time">Just now ✓✓</div>
+      </div>
+      <div class="wa-input-wrap">
+        <input class="wa-input" id="waMessage" placeholder="Type your message..." value="Hi AfroGroove! I want to...">
+        <button class="wa-send" onclick="openWhatsApp()">➤</button>
+      </div>
+      <button class="wa-open-btn" onclick="openWhatsApp()">💬 Continue on WhatsApp</button>
+      <p style="font-size:10px;color:var(--dim);text-align:center;margin-top:8px">Opens WhatsApp with your message pre-filled</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ SHARE MODAL ════════════ -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
+    <div class="modal-title">Share Track</div>
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:11px;font-family:'Space Mono',monospace;color:var(--gold);margin-bottom:12px;word-break:break-all;">https://afrogroove.netlify.app/track/love-nwantiti-ckay</div>
+    <div class="share-links">
+      <button class="share-btn" onclick="toast('Shared to WhatsApp! 💬')"><span class="share-btn-icon">💬</span>WhatsApp</button>
+      <button class="share-btn" onclick="copyLink()"><span class="share-btn-icon">🔗</span>Copy Link</button>
+      <button class="share-btn" onclick="toast('Shared to Twitter!')"><span class="share-btn-icon">🐦</span>Twitter</button>
+      <button class="share-btn" onclick="toast('Shared to Facebook!')"><span class="share-btn-icon">📘</span>Facebook</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ADD TRACK MODAL ════════════ -->
+<div class="modal-overlay" id="addTrackModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('addTrackModal')">✕</button>
+    <div class="modal-title">Add a Real Track</div>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:14px">Paste any Audiomack or SoundCloud link to embed real streaming music.</p>
+    <div class="form-group"><label class="form-label">Track Title</label><input type="text" class="form-input" id="newTrackTitle" placeholder="e.g. Love Nwantiti"></div>
+    <div class="form-group"><label class="form-label">Artist Name</label><input type="text" class="form-input" id="newTrackArtist" placeholder="e.g. CKay"></div>
+    <div class="form-group"><label class="form-label">Genre</label>
+      <select class="form-select" id="newTrackGenre"><option value="afrobeat">Afrobeat</option><option value="amapiano">Amapiano</option><option value="gospel">Gospel</option></select>
+    </div>
+    <div class="form-group"><label class="form-label">Audiomack or SoundCloud URL</label>
+      <input type="url" class="form-input" id="newTrackUrl" placeholder="https://audiomack.com/ckay/song/love-nwantiti">
+      <p style="font-size:10px;color:var(--dim);margin-top:4px">Paste the full link from Audiomack or SoundCloud</p>
+    </div>
+    <div class="form-group"><label class="form-label">Platform</label>
+      <select class="form-select" id="newTrackPlatform"><option value="audiomack">Audiomack</option><option value="soundcloud">SoundCloud</option></select>
+    </div>
+    <button class="btn btn-gold" style="width:100%" onclick="addTrack()">Add Track to Site</button>
+  </div>
+</div>
+
+<!-- ════════════ LOGIN MODAL ════════════ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <div class="modal-title">Welcome Back</div>
+    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com"></div>
+    <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="••••••••"></div>
+    <button class="btn btn-gold" style="width:100%;margin-bottom:8px" onclick="closeModal('loginModal');toast('Welcome back! 🎶')">Sign In</button>
+    <button class="btn btn-outline" style="width:100%" onclick="closeModal('loginModal');openModal('signupModal')">Create Account</button>
+  </div>
+</div>
+
+<!-- ════════════ SIGNUP MODAL ════════════ -->
+<div class="modal-overlay" id="signupModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('signupModal')">✕</button>
+    <div class="modal-title">Join AfroGroove</div>
+    <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-input" placeholder="Chidi Okafor"></div>
+    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com"></div>
+    <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="Create a strong password"></div>
+    <div class="form-group"><label class="form-label">I am a...</label>
+      <select class="form-select"><option>Music Listener</option><option>Artist / Creator</option><option>DJ / Producer</option><option>Label / Manager</option></select>
+    </div>
+    <button class="btn btn-gold" style="width:100%" onclick="closeModal('signupModal');toast('Account created! Welcome 🎉')">Create Account</button>
+  </div>
+</div>
+
+<!-- ════════════ PAYMENT MODAL ════════════ -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('payModal')">✕</button>
+    <div class="modal-title" id="payModalTitle">Support AfroGroove</div>
+    <p style="color:var(--muted);font-size:12px;margin-bottom:16px" id="payModalDesc">Your support keeps African music alive and streaming. Every naira counts.</p>
+    <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input" placeholder="Chidi Okafor" id="payName"></div>
+    <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-input" placeholder="you@example.com" id="payEmail"></div>
+    <div class="form-group"><label class="form-label">Amount</label><input type="number" class="form-input" placeholder="Enter amount" id="payAmount"></div>
+    <div class="form-group"><label class="form-label">Currency</label>
+      <select class="form-select" id="payCurrency">
+        <option value="NGN">NGN – Nigerian Naira</option>
+        <option value="GHS">GHS – Ghana Cedis</option>
+        <option value="ZAR">ZAR – South African Rand</option>
+        <option value="KES">KES – Kenyan Shilling</option>
+        <option value="USD">USD – US Dollar</option>
+      </select>
+    </div>
+    <button class="flw-btn" onclick="initiateFlutterwave()">💳 Pay with Flutterwave</button>
+    <p style="font-size:10px;color:var(--dim);text-align:center;margin-top:8px">🔒 Secured by Flutterwave · Cards · Bank Transfer · USSD · Mobile Money</p>
+  </div>
+</div>
+
+<!-- ════════════ LAYOUT ════════════ -->
+<div class="layout">
+  <nav class="sidebar">
+    <div class="logo">
+      <div class="logo-text">AfroGroove</div>
+      <div class="logo-tag">African Music Platform</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Menu</div>
+      <button class="nav-item active" onclick="navigate('home',this)"><span class="nav-icon">🏠</span><span>Home</span></button>
+      <button class="nav-item" onclick="navigate('stream',this)"><span class="nav-icon">▶️</span><span>Stream Music</span></button>
+      <button class="nav-item" onclick="navigate('trending',this)"><span class="nav-icon">🔥</span><span>Trending</span></button>
+      <button class="nav-item" onclick="navigate('artists',this)"><span class="nav-icon">🎤</span><span>Artists</span></button>
+      <button class="nav-item" onclick="navigate('playlists',this)"><span class="nav-icon">📋</span><span>Playlists</span></button>
+      <button class="nav-item" onclick="navigate('monetize',this)"><span class="nav-icon">💰</span><span>Support Us</span></button>
+      <button class="nav-item" onclick="navigate('liked',this)"><span class="nav-icon">❤️</span><span>Liked Songs</span></button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Genres</div>
+      <button class="genre-pill active" onclick="filterGenre('all',this)"><span class="genre-dot" style="background:var(--text)"></span><span>All Music</span></button>
+      <button class="genre-pill" onclick="filterGenre('afrobeat',this)"><span class="genre-dot dot-afro"></span><span>Afrobeat</span></button>
+      <button class="genre-pill" onclick="filterGenre('amapiano',this)"><span class="genre-dot dot-amapiano"></span><span>Amapiano</span></button>
+      <button class="genre-pill" onclick="filterGenre('gospel',this)"><span class="genre-dot dot-gospel"></span><span>Gospel</span></button>
+    </div>
+    <div style="padding:0 0 8px;margin-top:auto;">
+      <div class="sidebar-support">
+        <div class="sidebar-support-title">💛 Support AfroGroove</div>
+        <div class="sidebar-support-text">Help keep African music streaming for free.</div>
+        <button class="flw-btn" style="font-size:11px;padding:8px" onclick="openPayModal('Support AfroGroove','Help keep African music free for everyone.')">Donate Now</button>
+      </div>
+      <!-- WhatsApp Sidebar Button -->
+      <button onclick="openModal('waModal')" style="display:flex;align-items:center;gap:10px;padding:9px 14px;width:100%;background:none;border:none;cursor:pointer;font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:#25d366;transition:all .2s;">
+        <span style="font-size:16px">💬</span><span>Chat on WhatsApp</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- TOPNAV -->
+    <div class="topnav">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" type="search" placeholder="Search Afrobeat, Amapiano, Gospel..." id="searchInput" oninput="handleSearch(this.value)">
+      </div>
+      <div class="topnav-right">
+        <button class="btn btn-pay" onclick="openPayModal('Support AfroGroove','Help keep African music streaming free.')">💳 Support</button>
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Sign In</button>
+        <button class="btn btn-gold" onclick="openModal('signupModal')">Join Free</button>
+        <div class="avatar" onclick="toast('Profile — coming soon!')">AG</div>
+      </div>
+    </div>
+
+    <!-- ═══ HOME PAGE ═══ -->
+    <div class="content page active" id="page-home">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-tag">🌍 Africa's #1 Music Platform</div>
+          <div class="hero-title">Stream The<br>African Sound</div>
+          <div class="hero-sub">Real Afrobeat, Amapiano &amp; Gospel — streaming live from Audiomack &amp; SoundCloud. Free. Always.</div>
+          <div class="hero-actions">
+            <button class="btn btn-gold" onclick="navigate('stream',document.querySelectorAll('.nav-item')[1])">▶ Stream Now</button>
+            <button class="btn btn-outline" onclick="navigate('trending',document.querySelectorAll('.nav-item')[2])">🔥 Trending</button>
+            <button class="btn" style="background:#25d366;color:#fff" onclick="openModal('waModal')">💬 WhatsApp Us</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ad Slot — Leaderboard (728x90) -->
+      <div class="ad-slot ad-leaderboard">
+        <div class="ad-slot-inner">
+          <!-- PASTE YOUR ADSENSE CODE HERE WHEN APPROVED
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-placeholder-text">
+            <strong>📢 Your Ad Space Here</strong>
+            Apply for Google AdSense at adsense.google.com<br>
+            Then paste your AdSense code in this slot to earn from ads
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-val" style="color:var(--gold)">50K+</div><div class="stat-label">Tracks</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--amapiano)">12K+</div><div class="stat-label">Artists</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--gospel)">2M+</div><div class="stat-label">Listeners</div></div>
+        <div class="stat-card"><div class="stat-val" style="color:var(--green)">180+</div><div class="stat-label">Countries</div></div>
+      </div>
+
+      <div class="section-header">
+        <div class="section-title">🔥 Top Charts</div>
+        <button class="see-all" onclick="navigate('trending',document.querySelectorAll('.nav-item')[2])">See All →</button>
+      </div>
+      <div class="track-list" id="homeChartList"></div>
+
+      <!-- Ad Slot — Rectangle (300x250) -->
+      <div class="ad-slot ad-rectangle">
+        <div class="ad-slot-inner">
+          <!-- PASTE ADSENSE CODE HERE
+          <ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+          -->
+          <div class="ad-placeholder-text">
+            <strong>📢 300×250 Ad Space</strong>
+            This space earns money automatically once you connect Google AdSense.<br>
+            High traffic music sites earn ₦50,000–₦500,000/month from ads.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STREAM PAGE ═══ -->
+    <div class="content page" id="page-stream">
+      <div class="section-header">
+        <div class="section-title">▶ Stream Real Music</div>
+        <button class="btn btn-gold" style="font-size:11px;padding:7px 14px" onclick="openModal('addTrackModal')">+ Add Track</button>
+      </div>
+      <div class="how-to-box">
+        <div class="how-to-title">📖 How to Add Real Music to Your Site</div>
+        <div class="how-to-steps">
+          <div class="how-step"><div class="step-num">1</div><span>Go to <strong style="color:var(--text)">audiomack.com</strong> or <strong style="color:var(--text)">soundcloud.com</strong> and find any Afrobeat, Amapiano or Gospel track</span></div>
+          <div class="how-step"><div class="step-num">2</div><span>Copy the full URL from your browser address bar</span></div>
+          <div class="how-step"><div class="step-num">3</div><span>Click <strong style="color:var(--gold)">"+ Add Track"</strong> button above, paste the link and fill in the details</span></div>
+          <div class="how-step"><div class="step-num">4</div><span>The real track will embed and stream directly on your site — free, no server needed!</span></div>
+        </div>
+      </div>
+      <div class="genre-tabs">
+        <button class="gtab active-all" onclick="filterStreamTab(this,'all')">All</button>
+        <button class="gtab" onclick="filterStreamTab(this,'afrobeat')">🌟 Afrobeat</button>
+        <button class="gtab" onclick="filterStreamTab(this,'amapiano')">🎹 Amapiano</button>
+        <button class="gtab" onclick="filterStreamTab(this,'gospel')">🙏 Gospel</button>
+      </div>
+      <!-- Ad Slot inside stream page -->
+      <div class="ad-slot ad-leaderboard" style="margin-bottom:16px">
+        <div class="ad-slot-inner">
+          <!-- PASTE ADSENSE CODE HERE -->
+          <div class="ad-placeholder-text"><strong>📢 Ad Space</strong>Google AdSense goes here</div>
+        </div>
+      </div>
+      <div id="embedSection"></div>
+    </div>
+
+    <!-- ═══ TRENDING PAGE ═══ -->
+    <div class="content page" id="page-trending">
+      <div class="section-header"><div class="section-title">🔥 Trending Now</div></div>
+      <div class="genre-tabs">
+        <button class="gtab active-all" onclick="filterTrendTab(this,'all')">All</button>
+        <button class="gtab" onclick="filterTrendTab(this,'afrobeat')">Afrobeat</button>
+        <button class="gtab" onclick="filterTrendTab(this,'amapiano')">Amapiano</button>
+        <button class="gtab" onclick="filterTrendTab(this,'gospel')">Gospel</button>
+      </div>
+      <div class="track-list" id="trendingList"></div>
+    </div>
+
+    <!-- ═══ ARTISTS PAGE ═══ -->
+    <div class="content page" id="page-artists">
+      <div class="section-header"><div class="section-title">🎤 Featured Artists</div></div>
+      <div class="artists-grid" id="artistsGrid"></div>
+    </div>
+
+    <!-- ═══ PLAYLISTS PAGE ═══ -->
+    <div class="content page" id="page-playlists">
+      <div class="section-header">
+        <div class="section-title">📋 Playlists</div>
+        <button class="btn btn-gold" style="font-size:11px;padding:7px 14px" onclick="toast('Create Playlist — coming soon!')">+ New Playlist</button>
+      </div>
+      <div class="playlist-grid" id="playlistGrid"></div>
+    </div>
+
+    <!-- ═══ MONETIZE PAGE ═══ -->
+    <div class="content page" id="page-monetize">
+      <div class="section-header"><div class="section-title">💰 Support &amp; Monetize</div></div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:22px;max-width:580px;line-height:1.7">AfroGroove runs on love and support. Help us keep African music streaming for free across the continent. Every contribution goes directly into growing this platform.</p>
+
+      <!-- HOW TO EARN BOX -->
+      <div class="how-to-box" style="margin-bottom:24px">
+        <div class="how-to-title">💡 3 Ways This Site Earns Money For You</div>
+        <div class="how-to-steps">
+          <div class="how-step"><div class="step-num" style="background:var(--gold)">1</div><span><strong style="color:var(--text)">Google AdSense</strong> — Apply at adsense.google.com. Once approved, paste your code into the ad slots. Earn every time visitors see ads.</span></div>
+          <div class="how-step"><div class="step-num" style="background:var(--amapiano)">2</div><span><strong style="color:var(--text)">Flutterwave Donations</strong> — Already set up below. Get your public key from flutterwave.com and replace <em>YOUR_FLUTTERWAVE_PUBLIC_KEY</em> in the file.</span></div>
+          <div class="how-step"><div class="step-num" style="background:var(--gospel)">3</div><span><strong style="color:var(--text)">Artist Promotions</strong> — Charge artists to be featured. Accept payment via WhatsApp + Flutterwave below.</span></div>
+        </div>
+      </div>
+
+      <div class="section-header"><div class="section-title">🙏 Support Tiers</div></div>
+      <div class="pay-grid" id="payGrid"></div>
+
+      <div class="section-header" style="margin-top:16px"><div class="section-title">🎤 Artist Promotion</div></div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:18px;max-width:580px;line-height:1.7">Are you an artist? Get your music featured on AfroGroove's homepage, trending charts and curated playlists. Reach millions of fans.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <div class="pay-card-icon">🌟</div>
+          <div class="pay-card-title">Featured Artist Slot</div>
+          <div class="pay-card-desc">Get your profile and music on the homepage for 7 days. Reach 50,000+ listeners.</div>
+          <div class="pay-card-amount">₦15,000 <span>/ 7 days</span></div>
+          <button class="flw-btn" onclick="openPayModal('Featured Artist Slot — ₦15,000','Get your music in front of 50,000+ fans for 7 days.',15000)">💳 Pay ₦15,000</button>
+          <button class="wa-open-btn" style="margin-top:8px;font-size:12px" onclick="openWhatsAppDirect('Hi! I want the Featured Artist Slot (₦15,000) on AfroGroove.')">💬 Enquire on WhatsApp</button>
+        </div>
+        <div class="pay-card">
+          <div class="pay-card-icon">🔥</div>
+          <div class="pay-card-title">Trending Chart Boost</div>
+          <div class="pay-card-desc">Push your track to the top of AfroGroove's trending charts for maximum plays and visibility.</div>
+          <div class="pay-card-amount">₦25,000 <span>/ 14 days</span></div>
+          <button class="flw-btn" onclick="openPayModal('Trending Chart Boost — ₦25,000','Push your track to the top of AfroGroove trending charts for 14 days.',25000)">💳 Pay ₦25,000</button>
+          <button class="wa-open-btn" style="margin-top:8px;font-size:12px" onclick="openWhatsAppDirect('Hi! I want the Trending Chart Boost (₦25,000) on AfroGroove.')">💬 Enquire on WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- AdSense slot on monetize page -->
+      <div class="ad-slot ad-rectangle" style="margin-top:24px">
+        <div class="ad-slot-inner">
+          <!-- PASTE ADSENSE CODE HERE -->
+          <div class="ad-placeholder-text"><strong>📢 Ad Space — Earns Automatically</strong>Apply for AdSense → get approved → paste code here → earn from every page view</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LIKED PAGE ═══ -->
+    <div class="content page" id="page-liked">
+      <div class="section-header"><div class="section-title">❤️ Liked Songs</div></div>
+      <div id="likedList"><p style="color:var(--muted);font-size:13px">Like songs to see them here. ❤️</p></div>
+    </div>
+  </main>
+</div>
+
+<!-- ════════════ PLAYER ════════════ -->
+<div class="player">
+  <div class="player-track">
+    <div class="player-thumb" id="playerThumb" style="background:linear-gradient(135deg,#1a0d2e,#1a1200)">🎵</div>
+    <div class="player-meta">
+      <div class="player-name" id="playerName">Select a track</div>
+      <div class="player-artist" id="playerArtist">AfroGroove</div>
+    </div>
+    <button class="player-heart" id="playerHeart" onclick="togglePlayerLike()">♡</button>
+  </div>
+  <div class="player-controls">
+    <div class="ctrl-btns">
+      <button class="ctrl-btn" onclick="toggleShuffle(this)">🔀</button>
+      <button class="ctrl-btn" onclick="prevTrack()">⏮</button>
+      <button class="ctrl-play" id="playBtn" onclick="togglePlay()">▶</button>
+      <button class="ctrl-btn" onclick="nextTrack()">⏭</button>
+      <button class="ctrl-btn" onclick="toggleRepeat(this)">🔁</button>
+    </div>
+    <div class="progress-wrap">
+      <span class="time" id="timeNow">0:00</span>
+      <div class="progress-bar" onclick="seekTo(event,this)"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <span class="time right" id="timeTot">3:45</span>
+    </div>
+  </div>
+  <div class="player-right">
+    <button class="ctrl-btn" onclick="openModal('shareModal')">🔗</button>
+    <button class="ctrl-btn" onclick="toast('Added to playlist!')">➕</button>
+    <div class="vol-wrap">
+      <span style="font-size:13px;color:var(--muted)">🔊</span>
+      <div class="vol-slider" onclick="setVol(event,this)"><div class="vol-fill" id="volFill"></div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════ YOUR WHATSAPP NUMBER ════
+// Replace with your real number including country code, NO + sign, NO spaces
+// Example Nigeria: 2348012345678
+const WHATSAPP_NUMBER = 'YOUR_WHATSAPP_NUMBER';
+
+// ════ YOUR FLUTTERWAVE KEY ════
+// Replace with your key from flutterwave.com → Settings → API Keys
+const FLUTTERWAVE_KEY = 'YOUR_FLUTTERWAVE_PUBLIC_KEY';
+
+// ── DATA ──────────────────────────────────────────────────
+const tracks=[
+  {id:0,title:'Love Nwantiti',artist:'CKay',genre:'afrobeat',emoji:'🌟',bg:'linear-gradient(135deg,#1a0d2e,#0a1400)',dur:'3:45',plays:'12.4M',likes:84200},
+  {id:1,title:'Essence',artist:'Wizkid ft. Tems',genre:'afrobeat',emoji:'✨',bg:'linear-gradient(135deg,#1a0800,#0d1a00)',dur:'4:12',plays:'28.1M',likes:215000},
+  {id:2,title:'Doja',artist:'Asake',genre:'afrobeat',emoji:'🎤',bg:'linear-gradient(135deg,#0d0d1a,#1a0d0d)',dur:'3:28',plays:'9.7M',likes:67100},
+  {id:3,title:'Kabza Piano Session',artist:'Kabza De Small',genre:'amapiano',emoji:'🎹',bg:'linear-gradient(135deg,#001a1a,#001433)',dur:'5:30',plays:'18.2M',likes:129000},
+  {id:4,title:'Mnike',artist:'Tyler ICU',genre:'amapiano',emoji:'🎸',bg:'linear-gradient(135deg,#001433,#001a00)',dur:'4:55',plays:'22.6M',likes:178000},
+  {id:5,title:'Ke Star',artist:'Focalistic ft. Davido',genre:'amapiano',emoji:'🥁',bg:'linear-gradient(135deg,#000d1a,#1a1a00)',dur:'4:10',plays:'14.3M',likes:95000},
+  {id:6,title:'Way Maker',artist:'Sinach',genre:'gospel',emoji:'🙏',bg:'linear-gradient(135deg,#1a001a,#0d0d00)',dur:'6:22',plays:'41.8M',likes:320000},
+  {id:7,title:'Excess Love',artist:'Mercy Chinwo',genre:'gospel',emoji:'✝️',bg:'linear-gradient(135deg,#1a0d1a,#001a0d)',dur:'5:08',plays:'16.9M',likes:112000},
+  {id:8,title:'Jehovah',artist:'Nathaniel Bassey',genre:'gospel',emoji:'🎺',bg:'linear-gradient(135deg,#0d001a,#1a0d00)',dur:'7:14',plays:'33.5M',likes:250000},
+  {id:9,title:'Peru',artist:'Fireboy DML',genre:'afrobeat',emoji:'🔥',bg:'linear-gradient(135deg,#1a0800,#001a08)',dur:'3:35',plays:'31.1M',likes:198000},
+  {id:10,title:'Expensive',artist:'DJ Maphorisa',genre:'amapiano',emoji:'🎚️',bg:'linear-gradient(135deg,#001a14,#001433)',dur:'5:45',plays:'19.8M',likes:145000},
+  {id:11,title:'Holy Ghost Fire',artist:'Frank Edwards',genre:'gospel',emoji:'🕊️',bg:'linear-gradient(135deg,#14001a,#001a14)',dur:'4:30',plays:'8.4M',likes:59000},
+];
+let embeddedTracks=[
+  {id:'e0',title:'Love Nwantiti',artist:'CKay',genre:'afrobeat',platform:'audiomack',embedUrl:'https://audiomack.com/embed/ckay/song/love-nwantiti',emoji:'🌟'},
+  {id:'e1',title:'Way Maker',artist:'Sinach',genre:'gospel',platform:'audiomack',embedUrl:'https://audiomack.com/embed/sinach/song/way-maker',emoji:'🙏'},
+  {id:'e2',title:'Peru',artist:'Fireboy DML',genre:'afrobeat',platform:'audiomack',embedUrl:'https://audiomack.com/embed/fireboy-dml/song/peru',emoji:'🔥'},
+  {id:'e3',title:'Mnike',artist:'Tyler ICU',genre:'amapiano',platform:'audiomack',embedUrl:'https://audiomack.com/embed/tyler-icu/song/mnike',emoji:'🎹'},
+  {id:'e4',title:'Essence',artist:'Wizkid ft. Tems',genre:'afrobeat',platform:'audiomack',embedUrl:'https://audiomack.com/embed/wizkidayo/song/essence-feat-tems',emoji:'✨'},
+  {id:'e5',title:'Excess Love',artist:'Mercy Chinwo',genre:'gospel',platform:'audiomack',embedUrl:'https://audiomack.com/embed/mercychinwo/song/excess-love',emoji:'✝️'},
+];
+const artists=[
+  {name:'Wizkid',genre:'Afrobeat',emoji:'🌟',followers:'4.2M'},{name:'Burna Boy',genre:'Afrobeat',emoji:'🔥',followers:'5.8M'},
+  {name:'CKay',genre:'Afrobeat',emoji:'✨',followers:'2.1M'},{name:'Davido',genre:'Afrobeat',emoji:'🎤',followers:'6.4M'},
+  {name:'Kabza De Small',genre:'Amapiano',emoji:'🎹',followers:'3.7M'},{name:'DJ Maphorisa',genre:'Amapiano',emoji:'🎚️',followers:'2.9M'},
+  {name:'Focalistic',genre:'Amapiano',emoji:'🥁',followers:'1.8M'},{name:'Sinach',genre:'Gospel',emoji:'🙏',followers:'7.1M'},
+  {name:'Mercy Chinwo',genre:'Gospel',emoji:'✝️',followers:'2.5M'},{name:'Nathaniel Bassey',genre:'Gospel',emoji:'🎺',followers:'3.2M'},
+  {name:'Fireboy DML',genre:'Afrobeat',emoji:'🎵',followers:'2.8M'},{name:'Frank Edwards',genre:'Gospel',emoji:'🕊️',followers:'1.5M'},
+];
+const playlists=[
+  {name:'Afrobeat Vibes',tracks:42,emoji:'🌍',bg:'linear-gradient(135deg,#1a0800,#0a1400)'},
+  {name:'Amapiano Lounge',tracks:35,emoji:'🎹',bg:'linear-gradient(135deg,#001433,#001a1a)'},
+  {name:'Sunday Gospel',tracks:28,emoji:'🙏',bg:'linear-gradient(135deg,#1a001a,#001a14)'},
+  {name:'African Party Mix',tracks:56,emoji:'🎉',bg:'linear-gradient(135deg,#1a0d00,#001a0d)'},
+  {name:'Late Night Feels',tracks:31,emoji:'🌙',bg:'linear-gradient(135deg,#0d0d1a,#1a0d0d)'},
+  {name:'New Releases 2025',tracks:24,emoji:'✨',bg:'linear-gradient(135deg,#001a14,#1a0d00)'},
+];
+const payTiers=[
+  {icon:'☕',title:'Buy Us a Coffee',desc:'A small token of support that keeps the lights on and music streaming.',amount:'₦1,000',amountVal:1000,methods:['Card','USSD','Bank Transfer']},
+  {icon:'🎵',title:'Music Lover',desc:'Support AfroGroove and help us onboard more African artists.',amount:'₦5,000',amountVal:5000,methods:['Card','USSD','Bank Transfer','Mobile Money']},
+  {icon:'🌍',title:'AfroGroove Champion',desc:'Become a champion. Your name featured on our supporters wall.',amount:'₦10,000',amountVal:10000,methods:['Card','Bank Transfer','USSD']},
+  {icon:'👑',title:'Gold Patron',desc:'Full gold patron status. Early features access and profile badge.',amount:'₦25,000',amountVal:25000,methods:['Card','Bank Transfer']},
+];
+
+// ── STATE ─────────────────────────────────────────────────
+let currentTrackIdx=-1,isPlaying=false,progressInterval=null,progressPercent=0;
+let likedTracks=new Set(),currentFilter='all',streamFilter='all',trendFilter='all';
+
+// ── HELPERS ───────────────────────────────────────────────
+function fmtNum(n){if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(0)+'K';return n;}
+function formatTime(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+
+// ── RENDERS ───────────────────────────────────────────────
+function renderTrackList(id,list){
+  const el=document.getElementById(id);if(!el)return;
+  el.innerHTML=list.map((t,i)=>`
+    <div class="track-row${currentTrackIdx===t.id?' playing':''}" onclick="playTrack(${t.id})">
+      <div class="track-num">${currentTrackIdx===t.id?'<div class="playing-bar"><div class="bar"></div><div class="bar"></div><div class="bar"></div></div>':(i+1)}</div>
+      <div class="track-thumb" style="background:${t.bg}">${t.emoji}</div>
+      <div class="track-meta"><div class="track-name">${t.title}</div><div class="track-artist">${t.artist}</div></div>
+      <div class="track-right">
+        <span class="badge badge-${t.genre}">${t.genre}</span>
+        <button class="heart-btn${likedTracks.has(t.id)?' liked':''}" onclick="event.stopPropagation();toggleLike(${t.id})">${likedTracks.has(t.id)?'❤️':'♡'} ${fmtNum(t.likes+(likedTracks.has(t.id)?1:0))}</button>
+        <button class="ctrl-btn" style="font-size:12px" onclick="event.stopPropagation();openModal('shareModal')">🔗</button>
+        <span class="track-dur">${t.dur}</span>
+        <span class="track-plays">${t.plays}</span>
+      </div>
+    </div>`).join('');
+}
+function renderEmbeds(){
+  const el=document.getElementById('embedSection');if(!el)return;
+  const list=streamFilter==='all'?embeddedTracks:embeddedTracks.filter(t=>t.genre===streamFilter);
+  if(!list.length){el.innerHTML='<p style="color:var(--muted);font-size:13px;padding:16px 0">No tracks for this genre yet. Click "+ Add Track" to add one!</p>';return;}
+  el.innerHTML=list.map(t=>`
+    <div class="embed-container">
+      <div class="embed-header">
+        <span class="embed-platform-badge badge-${t.platform}">${t.platform}</span>
+        <div class="embed-track-info"><div class="embed-track-name">${t.title}</div><div class="embed-track-artist">${t.artist}</div></div>
+        <div class="embed-actions">
+          <button class="heart-btn" onclick="this.textContent=this.textContent==='♡'?'❤️':'♡';toast(this.textContent==='❤️'?'❤️ Liked!':'Removed')">♡</button>
+          <button class="ctrl-btn" style="font-size:12px" onclick="openModal('shareModal')">🔗</button>
+          <button class="ctrl-btn" style="font-size:12px" onclick="openModal('waModal')">💬</button>
+        </div>
+      </div>
+      <div class="embed-iframe-wrap"><iframe src="${t.embedUrl}" height="100" allow="autoplay" loading="lazy"></iframe></div>
+    </div>`).join('');
+}
+function renderArtists(){
+  const el=document.getElementById('artistsGrid');if(!el)return;
+  el.innerHTML=artists.map(a=>`
+    <div class="artist-card" onclick="toast('Opening ${a.name}... 🎤')">
+      <div class="artist-avatar" style="background:linear-gradient(135deg,var(--card2),var(--border))">${a.emoji}</div>
+      <div class="artist-name">${a.name}</div><div class="artist-genre">${a.genre}</div>
+      <div class="artist-followers">${a.followers} followers</div>
+    </div>`).join('');
+}
+function renderPlaylists(){
+  const el=document.getElementById('playlistGrid');if(!el)return;
+  el.innerHTML=playlists.map(p=>`
+    <div class="playlist-card" onclick="toast('Opening ${p.name}...')">
+      <div class="playlist-cover" style="background:${p.bg}">${p.emoji}</div>
+      <div class="playlist-info"><div class="playlist-name">${p.name}</div><div class="playlist-count">${p.tracks} tracks</div></div>
+    </div>`).join('');
+}
+function renderPayGrid(){
+  const el=document.getElementById('payGrid');if(!el)return;
+  el.innerHTML=payTiers.map(p=>`
+    <div class="pay-card">
+      <div class="pay-card-icon">${p.icon}</div>
+      <div class="pay-card-title">${p.title}</div>
+      <div class="pay-card-desc">${p.desc}</div>
+      <div class="pay-card-amount">${p.amount} <span>one-time</span></div>
+      <div class="pay-methods">${p.methods.map(m=>`<span class="pay-method-tag">${m}</span>`).join('')}</div>
+      <button class="flw-btn" onclick="openPayModal('${p.title}','${p.desc}',${p.amountVal})">💳 Pay ${p.amount}</button>
+    </div>`).join('');
+}
+function renderLiked(){
+  const el=document.getElementById('likedList');if(!el)return;
+  const liked=tracks.filter(t=>likedTracks.has(t.id));
+  el.innerHTML=liked.length?'<div class="track-list" id="likedInner"></div>':'<p style="color:var(--muted);font-size:13px">Like songs to see them here. ❤️</p>';
+  if(liked.length)renderTrackList('likedInner',liked);
+}
+function renderAll(){
+  const ft=currentFilter==='all'?tracks:tracks.filter(t=>t.genre===currentFilter);
+  renderTrackList('homeChartList',ft.slice(0,8));
+  const tf=trendFilter==='all'?tracks:tracks.filter(t=>t.genre===trendFilter);
+  renderTrackList('trendingList',tf);
+  renderEmbeds();renderArtists();renderPlaylists();renderPayGrid();renderLiked();
+}
+
+// ── NAVIGATION ────────────────────────────────────────────
+function navigate(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el)el.classList.add('active');
+  if(btn)btn.classList.add('active');
+  document.querySelector('.main').scrollTo(0,0);
+  renderAll();
+}
+
+// ── SEARCH ────────────────────────────────────────────────
+function handleSearch(q){
+  if(q.length<2){renderAll();return;}
+  const r=tracks.filter(t=>t.title.toLowerCase().includes(q.toLowerCase())||t.artist.toLowerCase().includes(q.toLowerCase())||t.genre.toLowerCase().includes(q.toLowerCase()));
+  renderTrackList('homeChartList',r);renderTrackList('trendingList',r);
+}
+
+// ── GENRE FILTER ──────────────────────────────────────────
+function filterGenre(genre,btn){
+  currentFilter=genre;
+  document.querySelectorAll('.genre-pill').forEach(p=>p.classList.remove('active'));
+  if(btn)btn.classList.add('active');renderAll();
+}
+function filterStreamTab(btn,genre){
+  streamFilter=genre;
+  document.querySelectorAll('#page-stream .gtab').forEach(b=>b.className='gtab');
+  btn.className='gtab '+(genre==='afrobeat'?'active-afro':genre==='amapiano'?'active-amapiano':genre==='gospel'?'active-gospel':'active-all');
+  renderEmbeds();
+}
+function filterTrendTab(btn,genre){
+  trendFilter=genre;
+  document.querySelectorAll('#page-trending .gtab').forEach(b=>b.className='gtab');
+  btn.className='gtab '+(genre==='afrobeat'?'active-afro':genre==='amapiano'?'active-amapiano':genre==='gospel'?'active-gospel':'active-all');
+  renderTrackList('trendingList',genre==='all'?tracks:tracks.filter(t=>t.genre===genre));
+}
+
+// ── ADD TRACK ─────────────────────────────────────────────
+function addTrack(){
+  const title=document.getElementById('newTrackTitle').value.trim();
+  const artist=document.getElementById('newTrackArtist').value.trim();
+  const genre=document.getElementById('newTrackGenre').value;
+  const url=document.getElementById('newTrackUrl').value.trim();
+  const platform=document.getElementById('newTrackPlatform').value;
+  if(!title||!artist||!url){toast('Please fill in all fields!');return;}
+  let embedUrl=url;
+  if(platform==='audiomack'&&!url.includes('/embed/'))embedUrl=url.replace('audiomack.com/','audiomack.com/embed/');
+  if(platform==='soundcloud'&&!url.includes('w.soundcloud.com'))embedUrl='https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&color=%23f5c842&auto_play=false&show_user=true';
+  embeddedTracks.unshift({id:'e'+Date.now(),title,artist,genre,platform,embedUrl,emoji:{afrobeat:'🌟',amapiano:'🎹',gospel:'🙏'}[genre]||'🎵'});
+  closeModal('addTrackModal');navigate('stream',document.querySelectorAll('.nav-item')[1]);
+  toast('✅ Track added and streaming!');
+}
+
+// ── PLAYER ────────────────────────────────────────────────
+function playTrack(id){
+  currentTrackIdx=id;const t=tracks[id];
+  document.getElementById('playerThumb').style.background=t.bg;
+  document.getElementById('playerThumb').textContent=t.emoji;
+  document.getElementById('playerName').textContent=t.title;
+  document.getElementById('playerArtist').textContent=t.artist;
+  document.getElementById('playerHeart').textContent=likedTracks.has(id)?'❤️':'♡';
+  document.getElementById('playerHeart').classList.toggle('liked',likedTracks.has(id));
+  const p=t.dur.split(':');const secs=parseInt(p[0])*60+parseInt(p[1]);
+  document.getElementById('timeTot').textContent=t.dur;
+  progressPercent=0;isPlaying=true;document.getElementById('playBtn').textContent='⏸';
+  startProgress(secs);renderAll();toast('Now playing: '+t.title+' 🎵');
+}
+function startProgress(total){
+  clearInterval(progressInterval);let elapsed=Math.floor(total*progressPercent/100);
+  progressInterval=setInterval(()=>{
+    if(!isPlaying)return;elapsed++;progressPercent=(elapsed/total)*100;
+    if(progressPercent>=100){progressPercent=0;elapsed=0;nextTrack();return;}
+    document.getElementById('progressFill').style.width=progressPercent+'%';
+    document.getElementById('timeNow').textContent=formatTime(elapsed);
+  },1000);
+}
+function togglePlay(){if(currentTrackIdx<0){playTrack(0);return;}isPlaying=!isPlaying;document.getElementById('playBtn').textContent=isPlaying?'⏸':'▶';toast(isPlaying?'Playing ▶':'Paused ⏸');}
+function nextTrack(){playTrack((currentTrackIdx+1)%tracks.length);}
+function prevTrack(){playTrack((currentTrackIdx-1+tracks.length)%tracks.length);}
+function seekTo(e,bar){const r=bar.getBoundingClientRect();progressPercent=((e.clientX-r.left)/r.width)*100;document.getElementById('progressFill').style.width=progressPercent+'%';}
+function setVol(e,bar){const r=bar.getBoundingClientRect();document.getElementById('volFill').style.width=Math.max(0,Math.min(100,((e.clientX-r.left)/r.width)*100))+'%';}
+function toggleShuffle(btn){btn.style.color=btn.style.color==='var(--gold)'?'var(--muted)':'var(--gold)';toast(btn.style.color==='var(--gold)'?'Shuffle on 🔀':'Shuffle off');}
+function toggleRepeat(btn){btn.style.color=btn.style.color==='var(--gold)'?'var(--muted)':'var(--gold)';toast(btn.style.color==='var(--gold)'?'Repeat on 🔁':'Repeat off');}
+function togglePlayerLike(){if(currentTrackIdx<0)return;toggleLike(currentTrackIdx);document.getElementById('playerHeart').textContent=likedTracks.has(currentTrackIdx)?'❤️':'♡';document.getElementById('playerHeart').classList.toggle('liked',likedTracks.has(currentTrackIdx));}
+function toggleLike(id){likedTracks.has(id)?likedTracks.delete(id):likedTracks.add(id);toast(likedTracks.has(id)?'❤️ Added to liked songs':'Removed from liked songs');renderAll();}
+
+// ── MODALS ────────────────────────────────────────────────
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));
+
+// ── WHATSAPP ──────────────────────────────────────────────
+function openWhatsApp(){
+  const msg=document.getElementById('waMessage').value||'Hi AfroGroove!';
+  const num=WHATSAPP_NUMBER==='YOUR_WHATSAPP_NUMBER'?'2348000000000':WHATSAPP_NUMBER;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+  closeModal('waModal');toast('Opening WhatsApp... 💬');
+}
+function openWhatsAppDirect(msg){
+  const num=WHATSAPP_NUMBER==='YOUR_WHATSAPP_NUMBER'?'2348000000000':WHATSAPP_NUMBER;
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(msg),'_blank');
+  toast('Opening WhatsApp... 💬');
+}
+
+// ── FLUTTERWAVE ───────────────────────────────────────────
+function openPayModal(title,desc,amount){
+  document.getElementById('payModalTitle').textContent=title;
+  document.getElementById('payModalDesc').textContent=desc;
+  if(amount)document.getElementById('payAmount').value=amount;
+  openModal('payModal');
+}
+function initiateFlutterwave(){
+  const name=document.getElementById('payName').value.trim()||'AfroGroove Fan';
+  const email=document.getElementById('payEmail').value.trim()||'fan@afrogroove.com';
+  const amount=document.getElementById('payAmount').value||1000;
+  const currency=document.getElementById('payCurrency').value;
+  const title=document.getElementById('payModalTitle').textContent;
+  closeModal('payModal');
+  if(FLUTTERWAVE_KEY==='YOUR_FLUTTERWAVE_PUBLIC_KEY'){
+    toast('⚠️ Add your Flutterwave key first! See instructions.');
+    return;
+  }
+  const url=`https://checkout.flutterwave.com/v3/hosted/pay?public_key=${FLUTTERWAVE_KEY}&tx_ref=afrogroove-${Date.now()}&amount=${amount}&currency=${currency}&customer[email]=${encodeURIComponent(email)}&customer[name]=${encodeURIComponent(name)}&customization[title]=${encodeURIComponent('AfroGroove - '+title)}&customization[description]=${encodeURIComponent('Payment to AfroGroove Music Platform')}`;
+  toast('Redirecting to Flutterwave... 💳');
+  setTimeout(()=>window.open(url,'_blank'),800);
+}
+
+// ── MISC ──────────────────────────────────────────────────
+function copyLink(){navigator.clipboard.writeText(window.location.href).then(()=>toast('✅ Link copied!')).catch(()=>toast('Copy: afrogroove.netlify.app'));}
+let toastTimer;
+function toast(msg){const el=document.getElementById('toast');document.getElementById('toast-msg').textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3000);}
+
+// ── INIT ──────────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
